@@ -13,8 +13,8 @@ public class AntinuclearAntibody extends ClinikParent{
         @Override
         public void TestTaken(){
             Scanner input = new Scanner(System.in);
-            System.out.println("Antinuclear Antibody test taken for patient " + name + " with ID " + id);
-            System.out.println(" Enter in ANA titer value: ");
+            System.out.println("Antinuclear Antibody test taken ");
+            System.out.print(" Enter in ANA titer value: ");
             anaValue = input.nextDouble();
             InterpretResult();
         }

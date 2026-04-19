@@ -16,7 +16,7 @@ public class ImmunoglobinE extends ClinikParent {
     @Override
     public void TestTaken() {
         Scanner input = new Scanner(System.in);
-        System.out.println("Immunoglobin E test taken for patient " + name + " with ID " + id);
+        System.out.println("Immunoglobin E test taken");
         System.out.print("Enter Immunoglobin E value (IU/ml): ");
         igEvalue = input.nextDouble();
         InterpretResult();

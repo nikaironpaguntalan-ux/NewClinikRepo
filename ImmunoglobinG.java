@@ -16,7 +16,7 @@ public class ImmunoglobinG extends ClinikParent {
     @Override
     public void TestTaken() {
         Scanner input = new Scanner(System.in);
-        System.out.println("Immunoglobin G test taken for patient " + name + " with ID " + id);
+        System.out.println("Immunoglobin G test taken");
         System.out.print("Enter Immunoglobin G value (g/L): ");
         igGvalue = input.nextDouble();
         InterpretResult();

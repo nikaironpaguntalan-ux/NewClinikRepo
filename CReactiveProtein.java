@@ -12,8 +12,8 @@ public class CReactiveProtein extends ClinikParent{
          @Override
         public void TestTaken(){
             Scanner input = new Scanner(System.in);
-            System.out.println("C-Reactive Protein test taken for patient " + name + " with ID " + id);
-            System.out.println(" Enter in mg/L C-Reactive Protein value: ");
+            System.out.println("C-Reactive Protein test taken");
+            System.out.print(" Enter in mg/L C-Reactive Protein value: ");
             crpValue = input.nextDouble();
             InterpretResult();
         }

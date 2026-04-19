@@ -55,33 +55,43 @@ public class Patient {
     }
 
     
-    public void generateReport() {
-        System.out.println("--------------------------------------");
-        System.out.println("        CLINIK LABORATORY REPORT       ");
-        System.out.println("--------------------------------------");
-        System.out.println();
+   public void generateReport() {
+    System.out.println("======================================");
+    System.out.println("        CLINIK LABORATORY REPORT       ");
+    System.out.println("======================================"); 
 
-        displayPatientInfo();
+    System.out.println("PATIENT INFORMATION");
+    System.out.println("--------------------------------------");
+    displayPatientInfo();
+    System.out.println("--------------------------------------");
 
-        if (tests.isEmpty()) {
-            System.out.println("No laboratory tests recorded.");
-            System.out.println("Total Bill: ₱0.00");
-            return;
-        }
-
-        double totalBill = 0.0;
-
-        for (ClinikParent test : tests) {
-            if (test == null) continue;
-
-            System.out.println("Test: " + test.getClass().getSimpleName());
-            test.displayPatientInfo();
-
-            double bill = test.CalculateBill();
-            System.out.printf("Bill: P%.2f%n", bill);
-            totalBill += bill;
-        }
-
-        System.out.printf("Total Bill: P%.2f%n", totalBill);
+    if (tests.isEmpty()) {
+        System.out.println("No laboratory tests recorded.");
+        System.out.println("Total Bill: ₱0.00");
+        return;
     }
+
+    double totalBill = 0.0;
+
+    System.out.println("LABORATORY TESTS PERFORMED");
+    System.out.println("--------------------------------------");
+
+    for (ClinikParent test : tests) {
+        if (test == null) continue;
+
+        System.out.println("Test: " + test.getClass().getSimpleName());
+        test.displayPatientInfo();
+
+        double bill = test.CalculateBill();
+        System.out.printf("Bill: P%.2f%n", bill);
+        totalBill += bill;
+
+        System.out.println(); 
+    }
+
+    System.out.println("--------------------------------------");
+    System.out.printf("Total Bill: P%.2f%n", totalBill);
+    System.out.println("======================================");
+}
+
 }

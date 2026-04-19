@@ -25,8 +25,8 @@ public class ClinikLaboratorySystem {
             System.out.println("");
             System.out.println("[1] Patient Registration");
             System.out.println("[2] Tests");
-            System.out.println("[3] Generate Report");
-            System.out.println("[4] View All Patient Records");
+            System.out.println("[3] View All Patient Records");
+            System.out.println("[4] Generate Report ");
             System.out.println("[5] Pay Bills");
             System.out.println("[6] Exit");
             System.out.print("Enter your Choice: ");
@@ -75,9 +75,10 @@ public class ClinikLaboratorySystem {
                     System.out.println("        Available Patients:");
                     System.out.println("---------------------------------");
 
-                    for (Patient patient : patients) {
-                        System.out.println("ID: " + patient.id + " - Name: " + patient.name);
-                    }
+                              for (Patient patient : patients) {
+        System.out.printf("Patient ID: %04d - Name: %s%n", patient.id, patient.name);
+    }
+
                     System.out.print("Select a patient by ID: ");
                     int patientId = input.nextInt();
                     input.nextLine();
@@ -92,7 +93,7 @@ public class ClinikLaboratorySystem {
 
                         System.out.println("---------------------------------");
                         System.out.println("     TEST SELECTION FOR " + selectedPatient.name.toUpperCase() + "    ");
-                        System.out.println("Patient ID: " + selectedPatient.id);
+                       System.out.printf("Patient ID: %04d%n", selectedPatient.id);
                         System.out.println("---------------------------------");
 
                         boolean mtLoop= true;
@@ -467,6 +468,7 @@ public class ClinikLaboratorySystem {
       System.out.println("-------------------------------------");
     for (Patient p : patients) {
         p.displayPatientInfo();
+        System.out.println("");
         double totalBill = 0.0;
         for (ClinikParent test : p.tests) {
             System.out.println("Test: " + test.getClass().getSimpleName());
@@ -474,9 +476,11 @@ public class ClinikLaboratorySystem {
             double bill = test.CalculateBill();
             System.out.printf("Bill: P%.2f%n", bill);
             totalBill += bill;
+            System.out.println("");
         }
         System.out.printf("Total Bill for %s: P%.2f%n", p.name, totalBill);
         System.out.println("-----------------------------------");
+         System.out.println("");
     }
 }
 
@@ -555,7 +559,7 @@ public static void payBills(List<Patient> patients, Scanner input) {
                 test.getClass().getSimpleName(),
                 test.CalculateBill());
         test.AssignedDoc();  
-        System.out.println();
+        System.out.println("");
     }
 
     

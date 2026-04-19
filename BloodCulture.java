@@ -14,7 +14,7 @@ public class BloodCulture extends ClinikParent{
     public void TestTaken(){
         Scanner input= new Scanner (System.in);
         System.out.println(" Blood Culture Test ");
-        System.out.print("Is there Microbial Growth? [Yes or No]");
+        System.out.print("Is there Microbial Growth? [Yes or No]: ");
         growth=input.nextLine();
         InterpretResult();
     }
